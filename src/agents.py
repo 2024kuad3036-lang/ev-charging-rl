@@ -20,13 +20,15 @@ def choose(Q, s, eps, rng):
 
 
 def train(env, algo, episodes=3000, alpha=0.1, gamma=0.99,
-          eps_start=1.0, eps_end=0.05, seed=0):
-    """algo is 'qlearning', 'sarsa' or 'mc'. Returns the Q-table and episode returns."""
+          eps_start=1.0, eps_end=0.05, seed=0, callback=None, every=300):
+    """algo is 'qlearning', 'sarsa' or 'mc'. Returns the Q-table and episode returns.
+    If callback is given, it is called as callback(episode, Q) every `every` episodes."""
     rng = random.Random(seed)
     Q = np.zeros((N_STATES, N_ACTIONS))
     returns = []
     for ep in range(episodes):
-        # epsilon falls linearly during the first 80% of training
+        if callback is not None and ep % every == 0:
+            callback(ep, Q)
         eps = max(eps_end, eps_start - (eps_start - eps_end) * ep / (0.8 * episodes))
         s = env.reset(rng.choice(env.day_names))
         a = choose(Q, s, eps, rng)
@@ -50,4 +52,6 @@ def train(env, algo, episodes=3000, alpha=0.1, gamma=0.99,
                 G = r_ + gamma * G
                 Q[s_, a_] += alpha * (G - Q[s_, a_])
         returns.append(total)
+    if callback is not None:
+        callback(episodes, Q)
     return Q, returns
