@@ -11,12 +11,13 @@ REWARD_MODES = ["sparse", "shaped", "bonus"]
 
 class ChargingEnv:
     def __init__(self, days, reward_mode="sparse", bonus=DELIVERY_BONUS,
-                 state_mode="basic"):
+                 state_mode="basic", capacity=STATION_KW):
         self.days = days
         self.day_names = list(days)
         self.reward_mode = reward_mode
         self.bonus = bonus
         self.state_mode = state_mode
+        self.capacity = capacity
 
     def reset(self, day_name):
         self.cars = [dict(c, left=c["need"]) for c in self.days[day_name]]
@@ -42,9 +43,9 @@ class ChargingEnv:
                 backlog += c["left"]
             if must_kw < 1e-9:
                 forced = 0
-            elif must_kw <= 0.5 * STATION_KW:
+            elif must_kw <= 0.5 * self.capacity:
                 forced = 1
-            elif must_kw <= STATION_KW:
+            elif must_kw <= self.capacity:
                 forced = 2
             else:
                 forced = 3
@@ -64,7 +65,7 @@ class ChargingEnv:
 
     def step(self, action):
         t = self.t
-        budget = ACTION_FRACTIONS[action] * STATION_KW
+        budget = ACTION_FRACTIONS[action] * self.capacity
         active = sorted(self._active(), key=lambda c: c["depart"])
 
         delivered = 0.0
