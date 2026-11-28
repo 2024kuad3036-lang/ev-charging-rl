@@ -10,10 +10,11 @@ REWARD_MODES = ["sparse", "shaped", "bonus"]
 
 
 class ChargingEnv:
-    def __init__(self, days, reward_mode="sparse"):
+    def __init__(self, days, reward_mode="sparse", bonus=DELIVERY_BONUS):
         self.days = days
         self.day_names = list(days)
         self.reward_mode = reward_mode
+        self.bonus = bonus
 
     def reset(self, day_name):
         self.cars = [dict(c, left=c["need"]) for c in self.days[day_name]]
@@ -68,7 +69,7 @@ class ChargingEnv:
         if self.reward_mode == "shaped":
             reward -= RISK_PENALTY * risk
         elif self.reward_mode == "bonus":
-            reward += DELIVERY_BONUS * delivered
+            reward += self.bonus * delivered
 
         self.t += 1
         done = self.t >= STEPS_PER_DAY
