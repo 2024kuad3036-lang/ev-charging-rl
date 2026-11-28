@@ -9,7 +9,7 @@ plt.hist(df["arrival_hour"], bins=24, range=(0, 24), color="steelblue")
 plt.xlabel("Arrival hour (local time)")
 plt.ylabel("Number of sessions")
 plt.title("When do EVs arrive?")
-plt.savefig("results/arrival_hours.png", dpi=150, bbox_inches="tight")
+plt.savefig("results/arrival_hours.png", dpi=500, bbox_inches="tight")
 plt.close()
 
 # Chart 2: how much energy does a car take?
@@ -18,7 +18,7 @@ plt.hist(df["kWhDelivered"], bins=40, color="seagreen")
 plt.xlabel("Energy delivered (kWh)")
 plt.ylabel("Number of sessions")
 plt.title("Energy per session")
-plt.savefig("results/energy_per_session.png", dpi=150, bbox_inches="tight")
+plt.savefig("results/energy_per_session.png", dpi=500, bbox_inches="tight")
 plt.close()
 
 # Chart 3: how long do cars stay? (stays over 24 h are rare)
@@ -27,7 +27,7 @@ plt.hist(df["duration_h"].clip(upper=24), bins=48, color="darkorange")
 plt.xlabel("Stay duration (hours, capped at 24)")
 plt.ylabel("Number of sessions")
 plt.title("How long do EVs stay?")
-plt.savefig("results/stay_duration.png", dpi=150, bbox_inches="tight")
+plt.savefig("results/stay_duration.png", dpi=500, bbox_inches="tight")
 plt.close()
 
 # The key idea of scheduling: slack time
