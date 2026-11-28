@@ -26,8 +26,8 @@ box(0.2, 1.6, 3.6, 2.4,
     r"$\epsilon$-greedy policy" "\nQ-table with 384 states\nand 3 actions",
     "#dbeafe")
 ax.text(2.0, 1.05, r"Reward $r=-c_t-\lambda\,u_t+\beta\,e_t$", ha="center", fontsize=8.5)
-ax.text(2.0, 0.6, "$c_t$: electricity cost, $u_t$: unmet kWh,", ha="center", fontsize=7.5)
-ax.text(2.0, 0.25, "$e_t$: delivered kWh", ha="center", fontsize=7.5)
+ax.text(2.0, 0.6, "$c_t$: electricity cost, $u_t$: unmet kWh,", ha="center", fontsize=8)
+ax.text(2.0, 0.25, "$e_t$: delivered kWh", ha="center", fontsize=8)
 
 # Environment
 ax.add_patch(FancyBboxPatch((7.3, 0.2), 4.5, 5.0,
