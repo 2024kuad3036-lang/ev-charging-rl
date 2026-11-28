@@ -16,19 +16,42 @@ def price(hour):
     return 0.12          # night and early morning
 
 
-def load_days(path="data/sessions_clean.csv"):
+def load_days(path="data/sessions_clean.csv", verbose=False):
     """Split the sessions into one list of cars per day."""
     df = pd.read_csv(path)
     days = {}
+    skipped_overnight = 0
+    capped = 0
+    total = 0
     for _, r in df.iterrows():
+        total += 1
         text = r["connectionTime"]          # e.g. "2019-01-01 03:45:49-08:00"
         day = text[:10]
         hour = int(text[11:13])
         minute = int(text[14:16])
         arrive = hour * 2 + minute // 30    # which 30-minute slot of the day
         stay = max(1, int(round(r["duration_h"] / STEP_H)))
-        depart = min(arrive + stay, STEPS_PER_DAY)
+
+        if arrive + stay > STEPS_PER_DAY:   # car stays past midnight: skip
+            skipped_overnight += 1
+            continue
+
+        need = r["kWhDelivered"]
+        feasible = MAX_KW * stay * STEP_H   # most energy deliverable in the stay
+        if need > feasible:
+            need = feasible
+            capped += 1
+
         days.setdefault(day, []).append(
-            {"arrive": arrive, "depart": depart, "need": r["kWhDelivered"]}
+            {"arrive": arrive, "depart": arrive + stay, "need": need}
         )
+
+    names = sorted(days)
+    days = {d: days[d] for d in names[1:-1]}    # drop first and last partial days
+
+    if verbose:
+        print("Sessions in file:", total)
+        print("Skipped (stay past midnight):", skipped_overnight)
+        print("Energy need capped:", capped)
+        print("Days kept:", len(days))
     return days
