@@ -1,0 +1,9 @@
+,,cost,cost,unmet,unmet,score,score,peak,peak
+,,mean,std,mean,std,mean,std,mean,std
+state,algo,,,,,,,,
+basic,mc,31.18,1.36,1.64,1.06,32.01,1.56,47.56,0.09
+basic,qlearning,27.0,1.07,2.78,1.6,28.4,0.53,47.81,0.15
+basic,sarsa,26.85,0.97,2.42,1.29,28.06,0.36,47.57,0.05
+forced,mc,29.18,1.05,1.42,0.71,29.89,0.99,47.34,0.21
+forced,qlearning,27.35,1.25,2.8,1.76,28.75,0.71,47.44,0.36
+forced,sarsa,26.69,0.76,2.83,0.98,28.1,0.37,47.6,0.09
